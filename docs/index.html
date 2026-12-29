@@ -592,12 +592,11 @@ const map=L.map('map',{zoomControl:false}).setView([34.6,135.6],8);
 L.control.zoom({position:'topright'}).addTo(map);  // +/- a la derecha (no tapa "Solo mapa")
 // Varios mapas base seleccionables (esquina arriba-derecha)
 const BASEMAPS={
-  "Mapa claro":L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:20,attribution:'© OSM © CARTO'}),
   "Calles (OSM)":L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
   "Satélite":L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'© Esri'}),
   "Relieve":L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'© OpenTopoMap'}),
 };
-BASEMAPS["Mapa claro"].addTo(map);
+BASEMAPS["Calles (OSM)"].addTo(map);  // CARTO pide clave desde dic-2026
 L.control.layers(BASEMAPS,null,{position:'topright',collapsed:true}).addTo(map);
 // chunkedLoading: añade los ~14.000 marcadores por tandas para que el móvil no se
 // congele al filtrar (la UI respira entre tandas).
